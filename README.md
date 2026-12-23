@@ -1,12 +1,14 @@
 # 암 아형 예측 최종본 (V5.1.1)
 
+AI 헬스케어 8기 해커톤 「암환자 유전체 데이터의 변이 정보를 활용한 암종 분류 AI 모델 개발」의 최종 결과물입니다.
+
 환자별 유전자 변이 기록으로 26개 암 아형을 예측합니다. **최종 제출 버전은 V5.1.1**이고 Public Macro-F1은 0.5308898708입니다.
 
 | 파일 (프로젝트 루트 기준) | 내용 | GitHub |
 |---|---|---|
-| [`notebook/bongwoo/Version5_1_1_final_submission.ipynb`](Version5_1_1_final_submission.ipynb) | EDA, 학습, 검증, 모델 저장, 제출 파일 생성까지 담은 최종 노트북 | 포함 |
-| `submission/V5.1.1_20261223_174851_final_submission.csv` | 최종 제출 파일. Public 0.53089를 받은 CSV와 내용이 같음 | 포함 |
-| `notebook/bongwoo/results/V5.1.1/20261223_174851/` | 최종 노트북을 실행해 얻은 교차검증 결과 | 포함 |
+| [`notebook/bongwoo/Version5_1_1_final_submission.ipynb`](notebook/bongwoo/Version5_1_1_final_submission.ipynb) | EDA, 학습, 검증, 모델 저장, 제출 파일 생성까지 담은 최종 노트북 | 포함 |
+| `submission/V5.1.1_20261223_174851_final_submission.csv` | 최종 제출 파일. Public 0.53089를 받은 CSV와 내용이 같음 | 제외 |
+| `notebook/bongwoo/results/V5.1.1/20261223_174851/` | 최종 노트북을 실행해 얻은 교차검증 결과 | 제외 (주요 수치는 아래와 노트북 출력에 있음) |
 | `models/V5.1.1_20261223_174851/` | 최종 노트북이 저장한 학습 완료 모델 `model_bundle.pt`, 실행 기록 `manifest.json` | 제외 (운영진에게 따로 전달) |
 
 ## 실행 방법
@@ -14,7 +16,7 @@
 **실행할 파일은 최종 노트북 하나입니다.** 다른 노트북이나 `.py` 파일을 먼저 실행할 필요가 없습니다.
 
 1. 루트에서 `uv sync`로 환경을 만듭니다. 기준 환경은 Python 3.12.16, PyTorch 2.16.0+cu132, RTX 5060 Laptop GPU입니다.
-2. GitHub에 없는 대회 데이터를 `data/`에 넣습니다.
+2. 대회 데이터는 재배포하지 않으므로 직접 받아 `data/`에 넣습니다.
    - 필수: `data/train.csv`, `data/test.csv`
    - 선택: `data/sample_submission.csv` (없으면 test의 ID 순서를 사용)
 3. 최종 노트북을 `.venv` 커널로 열고 전체 실행(Run All)합니다. 기준 환경에서 약 82분 걸렸습니다. 기본 seed는 42, 교차검증 seed는 42, 7, 2026입니다.
@@ -58,4 +60,4 @@ git -C OncoBERT checkout 5c7de19e39d5349b8b3bc83936ace71a55ee64c0
 | V5.0 | POLE 목록을 논문의 변이 11개로 교체, 게이트 검증 방식 수정 | 0.52577 |
 | **V5.1.1** | **이웃 모델 3종을 프로필 유사도에 비례해 결합** | **0.53089** |
 
-이전 버전 파일은 로컬 `archive/`에만 보관하며 GitHub에는 올리지 않습니다.
+이전 버전 파일은 이 저장소에 포함하지 않습니다.
